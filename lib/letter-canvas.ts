@@ -4,8 +4,8 @@ import type { DownloadReplyImageParams } from '@/types/letter'
 const CANVAS_WIDTH = 1200
 const CANVAS_HEIGHT = 1500
 const DEFAULT_FILE_NAME = 'resposta-papai-noel.png'
-const INK_COLOR = '#000000'
-const SURFACE_COLOR = '#FEFCFB'
+const INK_COLOR = '#141210'
+const PAPER_COLOR = '#FFFCF5'
 
 function wrapCanvasText(
   context: CanvasRenderingContext2D,
@@ -33,42 +33,111 @@ function wrapCanvasText(
   return lines
 }
 
+function drawDotBackdrop(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number
+): void {
+  context.save()
+  context.fillStyle = 'rgba(20, 18, 16, 0.14)'
+  const step = 30
+  for (let y = 15; y < height; y += step) {
+    for (let x = 15; x < width; x += step) {
+      context.beginPath()
+      context.arc(x, y, 2.2, 0, Math.PI * 2)
+      context.fill()
+    }
+  }
+  context.restore()
+}
+
+function drawFestiveStripe(
+  context: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number
+): void {
+  context.save()
+  context.beginPath()
+  context.rect(x, y, width, height)
+  context.clip()
+
+  context.fillStyle = PAPER_COLOR
+  context.fillRect(x, y, width, height)
+
+  const stripeStep = 56
+  for (let offset = -height; offset < width + height; offset += stripeStep) {
+    context.fillStyle = '#E02E24'
+    context.beginPath()
+    context.moveTo(x + offset, y + height)
+    context.lineTo(x + offset + 18, y + height)
+    context.lineTo(x + offset + 18 + height, y)
+    context.lineTo(x + offset + height, y)
+    context.closePath()
+    context.fill()
+
+    context.fillStyle = '#2EC46B'
+    context.beginPath()
+    context.moveTo(x + offset + 28, y + height)
+    context.lineTo(x + offset + 46, y + height)
+    context.lineTo(x + offset + 46 + height, y)
+    context.lineTo(x + offset + 28 + height, y)
+    context.closePath()
+    context.fill()
+  }
+
+  context.restore()
+}
+
 function drawNorthPoleStamp(
   context: CanvasRenderingContext2D,
-  rightX: number,
-  topY: number,
+  centerX: number,
+  centerY: number,
   stampTitle: string,
   sentDateLabel: string,
   stampColor: string
 ): void {
-  const boxWidth = 340
-  const boxHeight = 112
-  const left = rightX - boxWidth
-
   context.save()
-  context.fillStyle = SURFACE_COLOR
-  context.fillRect(left, topY, boxWidth, boxHeight)
+  context.translate(centerX, centerY)
+  context.rotate(-0.06)
+
+  const boxWidth = 348
+  const boxHeight = 128
+  const left = -boxWidth / 2
+  const top = -boxHeight / 2
+
+  context.fillStyle = INK_COLOR
+  context.fillRect(left + 7, top + 7, boxWidth, boxHeight)
+
+  context.fillStyle = PAPER_COLOR
+  context.fillRect(left, top, boxWidth, boxHeight)
 
   context.strokeStyle = stampColor
-  context.lineWidth = 3
-  context.strokeRect(left, topY, boxWidth, boxHeight)
+  context.lineWidth = 4.5
+  context.strokeRect(left, top, boxWidth, boxHeight)
+
+  context.setLineDash([7, 5])
+  context.lineWidth = 2
+  context.strokeRect(left + 10, top + 10, boxWidth - 20, boxHeight - 20)
+  context.setLineDash([])
 
   context.fillStyle = stampColor
   context.textAlign = 'center'
   context.textBaseline = 'middle'
 
-  context.font = '700 16px "Helvetica Neue", Helvetica, Arial, sans-serif'
-  context.fillText(stampTitle.toUpperCase(), left + boxWidth / 2, topY + 36)
+  context.font = '800 17px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  context.fillText(stampTitle.toUpperCase(), 0, -20)
 
   context.beginPath()
-  context.moveTo(left + 24, topY + 58)
-  context.lineTo(left + boxWidth - 24, topY + 58)
-  context.lineWidth = 1.5
+  context.moveTo(left + 26, 2)
+  context.lineTo(left + boxWidth - 26, 2)
+  context.lineWidth = 2
   context.stroke()
 
   context.fillStyle = INK_COLOR
-  context.font = '600 20px "Helvetica Neue", Helvetica, Arial, sans-serif'
-  context.fillText(sentDateLabel, left + boxWidth / 2, topY + 84)
+  context.font = '700 20px Georgia, "Times New Roman", serif'
+  context.fillText(sentDateLabel, 0, 28)
 
   context.restore()
 }
@@ -104,62 +173,87 @@ export function downloadReplyAsImage(params: DownloadReplyImageParams): void {
 
   context.fillStyle = palette.background
   context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT)
+  drawDotBackdrop(context, CANVAS_WIDTH, CANVAS_HEIGHT)
 
-  const cardMargin = 64
+  const cardMargin = 62
   const cardWidth = CANVAS_WIDTH - cardMargin * 2
   const cardHeight = CANVAS_HEIGHT - cardMargin * 2
-
-  context.fillStyle = SURFACE_COLOR
-  context.fillRect(cardMargin, cardMargin, cardWidth, cardHeight)
-
-  context.fillStyle = palette.accent
-  context.fillRect(cardMargin, cardMargin, cardWidth, 12)
-
-  const contentLeft = cardMargin + 76
-  const contentRight = cardMargin + cardWidth - 76
-  const contentMaxWidth = contentRight - contentLeft
-
-  const headerTop = cardMargin + 64
-
-  context.fillStyle = palette.accent
-  context.font = '700 18px "Helvetica Neue", Helvetica, Arial, sans-serif'
-  context.textAlign = 'left'
-  context.textBaseline = 'top'
-  context.fillText(`TEMA ${theme.label.toUpperCase()}`, contentLeft, headerTop + 10)
+  const shadowOffset = 16
 
   context.fillStyle = INK_COLOR
-  context.font = '900 32px "Helvetica Neue", Helvetica, Arial, sans-serif'
-  context.fillText(reply.stampSubtitle, contentLeft, headerTop + 42)
+  context.fillRect(
+    cardMargin + shadowOffset,
+    cardMargin + shadowOffset,
+    cardWidth,
+    cardHeight
+  )
+
+  context.fillStyle = PAPER_COLOR
+  context.fillRect(cardMargin, cardMargin, cardWidth, cardHeight)
+
+  const stripeHeight = 22
+  drawFestiveStripe(context, cardMargin, cardMargin, cardWidth, stripeHeight)
+
+  const headerTop = cardMargin + stripeHeight
+  const headerHeight = 198
+  context.fillStyle = palette.badgeBg
+  context.fillRect(cardMargin, headerTop, cardWidth, headerHeight)
+
+  context.strokeStyle = INK_COLOR
+  context.lineWidth = 4.5
+  context.beginPath()
+  context.moveTo(cardMargin, headerTop)
+  context.lineTo(cardMargin + cardWidth, headerTop)
+  context.moveTo(cardMargin, headerTop + headerHeight)
+  context.lineTo(cardMargin + cardWidth, headerTop + headerHeight)
+  context.stroke()
+
+  const contentLeft = cardMargin + 72
+  const contentMaxWidth = cardWidth - 144
+
+  const badgeWidth = 236
+  const badgeHeight = 44
+  const badgeY = headerTop + 42
+
+  context.fillStyle = INK_COLOR
+  context.fillRect(contentLeft + 5, badgeY + 5, badgeWidth, badgeHeight)
+  context.fillStyle = PAPER_COLOR
+  context.fillRect(contentLeft, badgeY, badgeWidth, badgeHeight)
+  context.strokeStyle = INK_COLOR
+  context.lineWidth = 3.5
+  context.strokeRect(contentLeft, badgeY, badgeWidth, badgeHeight)
+
+  context.fillStyle = INK_COLOR
+  context.font = '800 19px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  context.textAlign = 'left'
+  context.textBaseline = 'middle'
+  context.fillText(`Tema: ${theme.label}`, contentLeft + 20, badgeY + 22)
+
+  context.fillStyle = INK_COLOR
+  context.font = '700 26px Georgia, "Times New Roman", serif'
+  context.fillText(reply.stampSubtitle, contentLeft, badgeY + 86)
 
   drawNorthPoleStamp(
     context,
-    contentRight,
-    headerTop,
+    CANVAS_WIDTH - cardMargin - 236,
+    headerTop + headerHeight / 2,
     reply.stampTitle,
     sentDateLabel,
     palette.stamp
   )
 
-  const dividerY = headerTop + 148
-  context.strokeStyle = 'rgba(0, 0, 0, 0.16)'
-  context.lineWidth = 2
-  context.beginPath()
-  context.moveTo(contentLeft, dividerY)
-  context.lineTo(contentRight, dividerY)
-  context.stroke()
+  let cursorY = headerTop + headerHeight + 84
 
-  let cursorY = dividerY + 84
-
-  context.fillStyle = INK_COLOR
-  context.font = '900 54px "Helvetica Neue", Helvetica, Arial, sans-serif'
+  context.fillStyle = palette.accent
+  context.font = '800 50px Georgia, "Times New Roman", serif'
   context.textBaseline = 'alphabetic'
   context.fillText(reply.greeting, contentLeft, cursorY)
 
   cursorY += 68
 
-  context.fillStyle = '#1A1A1A'
+  context.fillStyle = INK_COLOR
   context.font = '400 30px Georgia, "Times New Roman", serif'
-  const lineHeight = 48
+  const lineHeight = 46
 
   for (const paragraph of reply.paragraphs) {
     const wrappedLines = wrapCanvasText(context, paragraph, contentMaxWidth)
@@ -172,27 +266,31 @@ export function downloadReplyAsImage(params: DownloadReplyImageParams): void {
 
   if (reply.giftsSummary) {
     const summaryLabel = 'Pedidos anotados na oficina'
-    context.font = '700 26px "Helvetica Neue", Helvetica, Arial, sans-serif'
-    const giftLines = wrapCanvasText(context, reply.giftsSummary, contentMaxWidth - 52)
-    const boxHeight = 66 + giftLines.length * 36
+    context.font = '700 26px Georgia, "Times New Roman", serif'
+    const giftLines = wrapCanvasText(context, reply.giftsSummary, contentMaxWidth - 56)
+    const boxHeight = 68 + giftLines.length * 36
 
-    cursorY += 12
+    cursorY += 10
+
+    context.fillStyle = INK_COLOR
+    context.fillRect(contentLeft + 8, cursorY + 8, contentMaxWidth, boxHeight)
 
     context.fillStyle = palette.badgeBg
     context.fillRect(contentLeft, cursorY, contentMaxWidth, boxHeight)
 
-    context.fillStyle = palette.accent
-    context.fillRect(contentLeft, cursorY, 6, boxHeight)
+    context.strokeStyle = INK_COLOR
+    context.lineWidth = 4
+    context.strokeRect(contentLeft, cursorY, contentMaxWidth, boxHeight)
 
     context.fillStyle = palette.mutedText
-    context.font = '600 18px "Helvetica Neue", Helvetica, Arial, sans-serif'
-    context.fillText(summaryLabel, contentLeft + 28, cursorY + 34)
+    context.font = '800 17px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    context.fillText(summaryLabel, contentLeft + 26, cursorY + 34)
 
     context.fillStyle = INK_COLOR
-    context.font = '700 26px "Helvetica Neue", Helvetica, Arial, sans-serif'
+    context.font = '700 26px Georgia, "Times New Roman", serif'
     let giftY = cursorY + 72
     for (const giftLine of giftLines) {
-      context.fillText(giftLine, contentLeft + 28, giftY)
+      context.fillText(giftLine, contentLeft + 26, giftY)
       giftY += 36
     }
 
@@ -204,23 +302,23 @@ export function downloadReplyAsImage(params: DownloadReplyImageParams): void {
   const signatureY = Math.max(cursorY + 12, CANVAS_HEIGHT - cardMargin - 180)
 
   context.fillStyle = palette.mutedText
-  context.font = 'italic 26px Georgia, "Times New Roman", serif'
+  context.font = 'italic 27px Georgia, "Times New Roman", serif'
   context.fillText(reply.closing, contentLeft, signatureY)
 
-  context.fillStyle = INK_COLOR
-  context.font = '900 44px "Helvetica Neue", Helvetica, Arial, sans-serif'
-  context.fillText(reply.signature, contentLeft, signatureY + 54)
+  context.fillStyle = palette.accent
+  context.font = '800 46px Georgia, "Times New Roman", serif'
+  context.fillText(reply.signature, contentLeft, signatureY + 56)
 
   context.fillStyle = palette.mutedText
-  context.font = '500 17px "Helvetica Neue", Helvetica, Arial, sans-serif'
+  context.font = '600 17px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
   context.fillText(
     'Carta gerada somente no seu navegador, sem envio para servidores.',
     contentLeft,
-    CANVAS_HEIGHT - cardMargin - 38
+    CANVAS_HEIGHT - cardMargin - 36
   )
 
   context.strokeStyle = INK_COLOR
-  context.lineWidth = 2
+  context.lineWidth = 5.5
   context.strokeRect(cardMargin, cardMargin, cardWidth, cardHeight)
 
   if (typeof canvas.toBlob === 'function') {
