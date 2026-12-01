@@ -12,28 +12,28 @@ export const metadata: Metadata = {
 
 function LetterFormFallback() {
   return (
-    <div className="border border-black bg-[#FEFCFB] px-6 py-12 text-center text-sm text-black/60">
-      Preparando o formulário da carta...
+    <div className="rounded-sm border-[3px] border-foreground bg-[#FFFCF5] px-6 py-12 text-center font-serif text-base text-muted-foreground shadow-brutal-lg">
+      Preparando o papel da sua carta...
     </div>
   )
 }
 
 export default function CartaPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
-      <div className="space-y-4">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <div className="space-y-3">
         <Link
           href="/"
-          className="inline-block text-sm font-medium text-black/65 underline decoration-1 underline-offset-4 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+          className="inline-block text-sm font-bold text-foreground/75 underline decoration-2 underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
         >
           Voltar ao início
         </Link>
 
-        <div className="space-y-2">
-          <h1 className="text-3xl font-black leading-[1.02] tracking-[-0.03em] text-black sm:text-5xl">
-            Escreva sua carta.
+        <div className="space-y-1.5">
+          <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+            Escreva sua carta para o Papai Noel
           </h1>
-          <p className="max-w-xl text-base leading-relaxed text-black/70">
+          <p className="max-w-xl text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
             Tudo fica guardado só neste navegador. Não pedimos nome completo,
             cidade, escola, idade nem e-mail.
           </p>

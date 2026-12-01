@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowRight } from 'lucide-react'
 
 import { NorthPoleStamp } from '@/components/resposta/north-pole-stamp'
 import { Button } from '@/components/ui/button'
+import { ThemeIllustration } from '@/components/ui/postal-art'
 import { downloadReplyAsImage } from '@/lib/letter-canvas'
 import { getThemeOption } from '@/lib/letter-schema'
 import { clearSavedLetter, getSavedLetter } from '@/lib/letter-storage'
@@ -84,11 +84,11 @@ export function ReplyView() {
 
   if (isLoading || !replyData) {
     return (
-      <div className="mx-auto w-full max-w-3xl border border-black bg-[#FEFCFB] px-6 py-12 text-center">
-        <p className="text-base font-bold text-black">
+      <div className="mx-auto w-full max-w-3xl rounded-sm border-[3px] border-foreground bg-[#FFFCF5] px-6 py-12 text-center shadow-brutal-lg">
+        <p className="font-serif text-lg font-bold text-foreground">
           Abrindo o envelope do Polo Norte...
         </p>
-        <p className="mt-1 text-sm text-black/60">
+        <p className="mt-1 text-sm text-muted-foreground">
           Se nenhuma carta estiver salva, você será redirecionado para escrever a sua.
         </p>
       </div>
@@ -96,6 +96,7 @@ export function ReplyView() {
   }
 
   const { reply, sentDateLabel, themeOption, plainText } = replyData
+  const isDarkHeader = themeOption.id === 'polo-norte'
 
   const handleCopy = async () => {
     const hasCopied = await copyTextToClipboard(plainText)
@@ -105,7 +106,7 @@ export function ReplyView() {
     }
 
     setIsCopied(true)
-    setStatusMessage('Texto copiado para a área de transferência.')
+    setStatusMessage('Texto copiado para a área de transferência!')
     window.setTimeout(() => {
       setIsCopied(false)
     }, 2500)
@@ -113,7 +114,7 @@ export function ReplyView() {
 
   const handleDownloadImage = () => {
     downloadReplyAsImage({ reply, sentDateLabel })
-    setStatusMessage('Imagem da carta gerada para download.')
+    setStatusMessage('Imagem PNG da carta gerada para download!')
   }
 
   const handleDelete = () => {
@@ -122,24 +123,45 @@ export function ReplyView() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-7">
       <section
         aria-label="Carta de resposta do Papai Noel"
-        className="border border-black bg-[#FEFCFB]"
+        className="overflow-hidden rounded-sm border-[3px] border-foreground bg-[#FFFCF5] shadow-brutal-lg"
       >
         <div
           aria-hidden="true"
-          className={cn('h-2 w-full', themeOption.styles.headerBg)}
+          className="festive-stripe h-3 w-full border-b-2 border-foreground"
         />
 
-        <div className="flex flex-col gap-5 border-b border-black/15 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-          <div className="space-y-1">
-            <p className={cn('text-xs font-bold uppercase tracking-wider', themeOption.styles.accentText)}>
-              Tema {themeOption.label}
-            </p>
-            <p className="text-xl font-black tracking-tight text-black">
-              {reply.stampSubtitle}
-            </p>
+        <div
+          className={cn(
+            'flex flex-col gap-5 border-b-[3px] border-foreground px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8',
+            themeOption.styles.headerBg
+          )}
+        >
+          <div className="flex items-center gap-3.5">
+            <ThemeIllustration
+              themeId={themeOption.id}
+              className="h-11 w-11 shrink-0 shadow-brutal-sm"
+            />
+            <div className="space-y-0.5">
+              <span
+                className={cn(
+                  'inline-block rounded-sm border-2 px-2 py-0.5 text-xs font-extrabold',
+                  themeOption.styles.badge
+                )}
+              >
+                Tema {themeOption.label}
+              </span>
+              <p
+                className={cn(
+                  'font-serif text-base font-bold',
+                  isDarkHeader ? 'text-[#FFFCF5]' : 'text-foreground'
+                )}
+              >
+                {reply.stampSubtitle}
+              </p>
+            </div>
           </div>
 
           <NorthPoleStamp
@@ -150,39 +172,46 @@ export function ReplyView() {
         </div>
 
         <div className="px-6 py-8 sm:px-10 sm:py-10">
-          <article className="max-w-[60ch] space-y-5 text-base leading-[1.75] text-black/90 sm:text-lg">
-            <h2 className="text-2xl font-black tracking-tight text-black sm:text-3xl">
+          <article className="max-w-[60ch] space-y-5 font-serif text-base leading-[1.75] text-foreground sm:text-lg">
+            <h2
+              className={cn(
+                'text-3xl font-bold tracking-tight sm:text-4xl',
+                themeOption.styles.accentText
+              )}
+            >
               {reply.greeting}
             </h2>
 
-            <div className="space-y-5 font-serif">
-              {reply.paragraphs.map((paragraph, index) => (
-                <p key={index} className="text-pretty">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            {reply.paragraphs.map((paragraph, index) => (
+              <p key={index} className="text-pretty">
+                {paragraph}
+              </p>
+            ))}
 
             {reply.giftsSummary && (
               <div
                 className={cn(
-                  'border-l-4 px-5 py-4',
-                  themeOption.styles.stampBorder,
+                  'rounded-sm border-2 border-foreground px-5 py-4 font-sans shadow-brutal-sm',
                   themeOption.styles.cardBg
                 )}
               >
-                <p className="text-xs font-semibold text-black/60">
+                <p className="text-xs font-extrabold text-muted-foreground">
                   Pedidos anotados na oficina
                 </p>
-                <p className="mt-1 text-base font-bold text-black sm:text-lg">
+                <p className="mt-1 font-serif text-lg font-bold text-foreground">
                   {reply.giftsSummary}
                 </p>
               </div>
             )}
 
-            <div className="space-y-1 border-t border-black/15 pt-6">
-              <p className="font-serif italic text-black/65">{reply.closing}</p>
-              <p className="text-2xl font-black tracking-tight text-black sm:text-3xl">
+            <div className="space-y-1 border-t-2 border-dashed border-foreground/25 pt-6">
+              <p className="italic text-muted-foreground">{reply.closing}</p>
+              <p
+                className={cn(
+                  'text-3xl font-bold sm:text-4xl',
+                  themeOption.styles.accentText
+                )}
+              >
                 {reply.signature}
               </p>
             </div>
@@ -198,13 +227,12 @@ export function ReplyView() {
             onClick={handleDownloadImage}
             className="w-full sm:w-auto"
           >
-            <span>Baixar como imagem</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Baixar como imagem
           </Button>
 
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={handleCopy}
             className="w-full sm:w-auto"
           >
@@ -224,28 +252,32 @@ export function ReplyView() {
         <div
           role="status"
           aria-live="polite"
-          className="min-h-[1.5rem] text-sm font-medium text-black/75"
+          className="flex min-h-[2rem] items-center"
         >
-          {statusMessage}
+          {statusMessage && (
+            <span className="rounded-sm border-2 border-foreground bg-[#D8F7E4] px-3 py-1 text-xs font-extrabold text-foreground shadow-brutal-sm">
+              {statusMessage}
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-3 border-t border-black/15 pt-6 text-sm sm:flex-row sm:items-center">
-        <p className="text-xs text-black/60">
+      <div className="flex flex-col items-start justify-between gap-3 border-t-2 border-foreground/20 pt-5 text-sm sm:flex-row sm:items-center">
+        <p className="text-xs font-medium text-muted-foreground">
           Esta resposta fica guardada somente no seu navegador.
         </p>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-5">
           <Link
             href="/"
-            className="font-medium text-black/65 underline decoration-1 underline-offset-4 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="font-bold text-foreground/75 underline decoration-2 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
           >
             Início
           </Link>
 
           <Link
             href="/carta"
-            className="font-semibold text-black underline decoration-1 underline-offset-4 transition-colors hover:text-[#FE3F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="font-extrabold text-foreground underline decoration-2 underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
           >
             Escrever nova carta
           </Link>

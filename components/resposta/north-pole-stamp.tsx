@@ -1,3 +1,4 @@
+import { WavyPostmark } from '@/components/ui/postal-art'
 import { cn } from '@/lib/utils'
 import type { ThemeOption } from '@/types/letter'
 
@@ -11,35 +12,48 @@ export function NorthPoleStamp({
   return (
     <div
       aria-label={`${stampTitle} em ${sentDateLabel}`}
-      className={cn(
-        'inline-flex flex-col items-center border-2 bg-[#FEFCFB] px-4 py-2.5 text-center',
-        themeOption.styles.stampBorder,
-        className
-      )}
+      className={cn('inline-flex items-center gap-1.5', className)}
     >
-      <span
+      <WavyPostmark
+        className={cn('hidden opacity-80 sm:block', themeOption.styles.stampText)}
+      />
+
+      <div
         className={cn(
-          'text-[10px] font-bold uppercase tracking-widest',
+          'inline-flex -rotate-2 flex-col items-center rounded-sm border-2 bg-[#FFFCF5] px-3.5 py-2 text-center shadow-brutal-sm',
+          themeOption.styles.stampBorder,
           themeOption.styles.stampText
         )}
       >
-        {stampTitle}
-      </span>
+        <div
+          className={cn(
+            'flex flex-col items-center border border-dashed px-2.5 py-1.5',
+            themeOption.styles.stampBorder
+          )}
+        >
+          <span className="text-[11px] font-black uppercase tracking-wider">
+            {stampTitle}
+          </span>
 
-      <span
-        aria-hidden="true"
-        className="my-1.5 h-px w-full bg-black/15"
-      />
+          <span
+            aria-hidden="true"
+            className={cn(
+              'my-1.5 h-px w-full border-t',
+              themeOption.styles.stampBorder
+            )}
+          />
 
-      <span className="text-xs font-semibold text-black">
-        {sentDateLabel}
-      </span>
+          <span className="font-serif text-xs font-bold text-foreground">
+            {sentDateLabel}
+          </span>
 
-      {stampSubtitle && (
-        <span className="mt-0.5 text-[10px] text-black/60">
-          {stampSubtitle}
-        </span>
-      )}
+          {stampSubtitle && (
+            <span className="mt-0.5 text-[10px] font-medium opacity-85">
+              {stampSubtitle}
+            </span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

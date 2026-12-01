@@ -11,20 +11,20 @@ export const metadata: Metadata = {
 
 function ReplyViewFallback() {
   return (
-    <div className="mx-auto w-full max-w-3xl border border-black bg-[#FEFCFB] px-6 py-12 text-center text-sm text-black/60">
-      Abrindo a resposta do Polo Norte...
+    <div className="mx-auto w-full max-w-3xl rounded-sm border-[3px] border-foreground bg-[#FFFCF5] px-6 py-12 text-center font-serif text-base text-muted-foreground shadow-brutal-lg">
+      Abrindo o envelope do Polo Norte...
     </div>
   )
 }
 
 export default function RespostaPage() {
   return (
-    <div className="flex flex-col gap-8">
-      <div className="mx-auto w-full max-w-3xl space-y-2">
-        <h1 className="text-3xl font-black leading-[1.02] tracking-[-0.03em] text-black sm:text-5xl">
-          Resposta do Papai Noel.
+    <div className="flex flex-col gap-7">
+      <div className="mx-auto w-full max-w-3xl space-y-1.5">
+        <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+          Resposta do Papai Noel
         </h1>
-        <p className="text-base leading-relaxed text-black/70">
+        <p className="text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
           Sua carta recebeu o carimbo do Polo Norte. Você pode copiar o texto,
           baixar como imagem ou apagar quando quiser.
         </p>

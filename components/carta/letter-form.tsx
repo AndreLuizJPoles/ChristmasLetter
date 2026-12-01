@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { ThemeIllustration } from '@/components/ui/postal-art'
 import { Textarea } from '@/components/ui/textarea'
 import {
   getGiftLabels,
@@ -166,15 +167,20 @@ export function LetterForm() {
     <form
       onSubmit={handleSubmit(handleFormSubmit)}
       noValidate
-      className="border border-black bg-[#FEFCFB] p-6 sm:p-10"
+      className="overflow-hidden rounded-sm border-[3px] border-foreground bg-[#FFFCF5] shadow-brutal-lg"
     >
-      <div className="space-y-9">
+      <div
+        aria-hidden="true"
+        className="festive-stripe h-3 w-full border-b-2 border-foreground"
+      />
+
+      <div className="space-y-8 p-6 sm:p-8">
         <section className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <Label htmlFor="letter-name">
               Seu nome ou apelido (opcional)
             </Label>
-            <span className="text-xs text-black/55">
+            <span className="text-xs font-bold text-muted-foreground">
               {nameValue.length} / {MAX_NAME_LENGTH}
             </span>
           </div>
@@ -192,7 +198,7 @@ export function LetterForm() {
             {...register('name')}
           />
 
-          <p id="letter-name-hint" className="text-xs text-black/55">
+          <p id="letter-name-hint" className="text-xs text-muted-foreground">
             Só o primeiro nome ou um apelido já basta.
           </p>
 
@@ -200,7 +206,7 @@ export function LetterForm() {
             {errors.name && (
               <p
                 id="letter-name-error"
-                className="text-sm font-medium text-destructive"
+                className="inline-block rounded-sm border-2 border-foreground bg-[#FFE5E1] px-2.5 py-1 text-xs font-bold text-[#B51F17]"
               >
                 {errors.name.message}
               </p>
@@ -208,12 +214,12 @@ export function LetterForm() {
           </div>
         </section>
 
-        <fieldset className="space-y-3 border-t border-black/15 pt-8">
+        <fieldset className="space-y-3 border-t-2 border-dashed border-foreground/25 pt-7">
           <legend
             id="theme-selector-label"
-            className="text-sm font-bold text-black"
+            className="text-sm font-extrabold text-foreground"
           >
-            Escolha o tema visual
+            Escolha o tema visual da carta
           </legend>
 
           <div
@@ -221,7 +227,7 @@ export function LetterForm() {
             aria-labelledby="theme-selector-label"
             aria-invalid={Boolean(errors.theme)}
             aria-describedby={errors.theme ? 'letter-theme-error' : undefined}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
           >
             {THEME_OPTIONS.map((option, index) => {
               const isSelected = selectedTheme === option.id
@@ -237,19 +243,16 @@ export function LetterForm() {
                   onClick={() => handleThemeSelect(option.id)}
                   onKeyDown={(event) => handleThemeKeyDown(event, index)}
                   className={cn(
-                    'flex flex-col items-start gap-2 border p-4 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2',
+                    'flex flex-col items-start gap-2.5 rounded-sm border-2 border-foreground p-4 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2',
                     isSelected
-                      ? cn(option.styles.cardBg, 'border-2 border-black')
-                      : 'border-black/20 bg-[#FEFCFB] text-black hover:border-black'
+                      ? option.styles.selectedCard
+                      : 'bg-white text-foreground hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-sm'
                   )}
                 >
                   <div className="flex w-full items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className={cn('h-3 w-3', option.styles.headerBg)}
-                      />
-                      <span className="text-base font-bold tracking-tight text-black">
+                      <ThemeIllustration themeId={option.id} className="h-8 w-8 shrink-0" />
+                      <span className="font-serif text-lg font-bold text-foreground">
                         {option.label}
                       </span>
                     </span>
@@ -257,13 +260,17 @@ export function LetterForm() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'h-2.5 w-2.5 transition-colors',
-                        isSelected ? 'bg-[#FE3F00]' : 'bg-black/15'
+                        'flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground text-xs font-black',
+                        isSelected
+                          ? 'bg-foreground text-[#FFD23F]'
+                          : 'bg-[#FFFCF5] text-transparent'
                       )}
-                    />
+                    >
+                      ✓
+                    </span>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-black/65">
+                  <p className="text-xs font-medium leading-relaxed text-foreground/85">
                     {option.description}
                   </p>
                 </button>
@@ -275,7 +282,7 @@ export function LetterForm() {
             {errors.theme && (
               <p
                 id="letter-theme-error"
-                className="text-sm font-medium text-destructive"
+                className="inline-block rounded-sm border-2 border-foreground bg-[#FFE5E1] px-2.5 py-1 text-xs font-bold text-[#B51F17]"
               >
                 {errors.theme.message}
               </p>
@@ -283,20 +290,25 @@ export function LetterForm() {
           </div>
         </fieldset>
 
-        <fieldset className="space-y-4 border-t border-black/15 pt-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <legend className="text-sm font-bold text-black">
+        <fieldset className="space-y-4 border-t-2 border-dashed border-foreground/25 pt-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <legend className="text-sm font-extrabold text-foreground">
               Lista de presentes (opcional, até {MAX_GIFTS})
             </legend>
             <span
               aria-live="polite"
-              className="text-xs font-medium text-black/60"
+              className={cn(
+                'rounded-sm border-2 border-foreground px-2.5 py-0.5 text-xs font-extrabold shadow-brutal-sm',
+                hasReachedGiftLimit
+                  ? 'bg-[#E02E24] text-[#FFFCF5]'
+                  : 'bg-[#FFD23F] text-foreground'
+              )}
             >
               {selectedGifts.length} de {MAX_GIFTS} escolhidos
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {GIFT_OPTIONS.map((gift) => {
               const isChecked = selectedGifts.includes(gift.id)
               const isDisabled = !isChecked && hasReachedGiftLimit
@@ -307,13 +319,13 @@ export function LetterForm() {
                   key={gift.id}
                   htmlFor={checkboxId}
                   className={cn(
-                    'flex items-center gap-3 border px-3.5 py-3 text-sm transition-colors',
+                    'flex items-center gap-3 rounded-sm border-2 border-foreground px-3.5 py-2.5 text-sm font-semibold transition-all',
                     isChecked
-                      ? 'border-black bg-[#F8F2EA] font-semibold text-black'
-                      : 'border-black/20 bg-[#FEFCFB] text-black',
+                      ? 'bg-[#D8F7E4] font-bold text-foreground shadow-brutal-sm -translate-x-0.5 -translate-y-0.5'
+                      : 'bg-white text-foreground',
                     isDisabled
-                      ? 'cursor-not-allowed opacity-45'
-                      : 'cursor-pointer hover:border-black'
+                      ? 'cursor-not-allowed bg-muted/60 opacity-50'
+                      : 'cursor-pointer hover:bg-[#FFF3C4]'
                   )}
                 >
                   <Checkbox
@@ -360,7 +372,7 @@ export function LetterForm() {
 
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 disabled={hasReachedGiftLimit}
                 onClick={handleAddCustomGift}
                 className="shrink-0"
@@ -374,16 +386,16 @@ export function LetterForm() {
                 {customGifts.map((customGift) => (
                   <span
                     key={customGift}
-                    className="inline-flex items-center gap-2 border border-black bg-[#F8F2EA] px-3 py-1.5 text-sm font-medium text-black"
+                    className="inline-flex items-center gap-2 rounded-sm border-2 border-foreground bg-[#D8F7E4] px-3 py-1 text-sm font-bold text-foreground shadow-brutal-sm"
                   >
                     <span>{customGift}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveCustomGift(customGift)}
                       aria-label={`Remover ${customGift} da lista de presentes`}
-                      className="inline-flex h-5 w-5 items-center justify-center text-black/60 transition-colors hover:text-[#FE3F00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+                      className="inline-flex h-5 w-5 items-center justify-center rounded-sm border border-foreground bg-[#FFFCF5] text-foreground transition-colors hover:bg-[#E02E24] hover:text-[#FFFCF5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                     >
-                      <X className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
+                      <X className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                     </button>
                   </span>
                 ))}
@@ -394,7 +406,7 @@ export function LetterForm() {
               {customGiftFeedback && (
                 <p
                   id="custom-gift-feedback"
-                  className="text-xs font-medium text-destructive"
+                  className="text-xs font-bold text-[#B51F17]"
                 >
                   {customGiftFeedback}
                 </p>
@@ -406,7 +418,7 @@ export function LetterForm() {
             {errors.gifts && (
               <p
                 id="letter-gifts-error"
-                className="text-sm font-medium text-destructive"
+                className="inline-block rounded-sm border-2 border-foreground bg-[#FFE5E1] px-2.5 py-1 text-xs font-bold text-[#B51F17]"
               >
                 {errors.gifts.message}
               </p>
@@ -414,19 +426,21 @@ export function LetterForm() {
           </div>
         </fieldset>
 
-        <section className="space-y-2 border-t border-black/15 pt-8">
+        <section className="space-y-2 border-t-2 border-dashed border-foreground/25 pt-7">
           <div className="flex items-center justify-between gap-2">
             <Label htmlFor="letter-message">
               Sua carta para o Papai Noel{' '}
-              <span aria-hidden="true" className="text-[#FE3F00]">
+              <span aria-hidden="true" className="text-primary">
                 *
               </span>
             </Label>
             <span
               aria-live="polite"
               className={cn(
-                'text-xs font-medium',
-                isNearMessageLimit ? 'text-[#FE3F00]' : 'text-black/55'
+                'rounded-sm border-2 border-foreground px-2 py-0.5 text-xs font-extrabold',
+                isNearMessageLimit
+                  ? 'bg-[#E02E24] text-[#FFFCF5]'
+                  : 'bg-white text-foreground'
               )}
             >
               {messageLength} / {MAX_MESSAGE_LENGTH}
@@ -437,7 +451,7 @@ export function LetterForm() {
             id="letter-message"
             rows={6}
             maxLength={MAX_MESSAGE_LENGTH}
-            placeholder="Conte como foi o seu ano e deixe um recado para o Polo Norte..."
+            placeholder="Conte como foi o seu ano e deixe um recado especial para o Polo Norte..."
             aria-required="true"
             aria-invalid={Boolean(errors.message)}
             aria-describedby={
@@ -449,7 +463,7 @@ export function LetterForm() {
             {...register('message')}
           />
 
-          <p id="letter-message-hint" className="text-xs text-black/55">
+          <p id="letter-message-hint" className="text-xs text-muted-foreground">
             Escreva livremente até {MAX_MESSAGE_LENGTH} caracteres.
           </p>
 
@@ -457,7 +471,7 @@ export function LetterForm() {
             {errors.message && (
               <p
                 id="letter-message-error"
-                className="text-sm font-medium text-destructive"
+                className="inline-block rounded-sm border-2 border-foreground bg-[#FFE5E1] px-2.5 py-1 text-xs font-bold text-[#B51F17]"
               >
                 {errors.message.message}
               </p>
@@ -465,8 +479,8 @@ export function LetterForm() {
           </div>
         </section>
 
-        <div className="flex flex-col gap-4 border-t border-black/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-black/60">
+        <div className="flex flex-col gap-4 border-t-2 border-foreground pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs font-semibold text-muted-foreground">
             Salvo somente neste navegador, sem envio para servidores.
           </p>
 
@@ -477,7 +491,7 @@ export function LetterForm() {
             className="w-full sm:w-auto"
           >
             <span>Enviar para o Polo Norte</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 stroke-[2.75]" aria-hidden="true" />
           </Button>
         </div>
       </div>

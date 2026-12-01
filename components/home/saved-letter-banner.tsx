@@ -18,14 +18,14 @@ export function SavedLetterBanner() {
   return (
     <aside
       aria-label="Resposta salva no navegador"
-      className="mx-auto w-full max-w-6xl border-t border-black/15 pt-8"
+      className="mx-auto w-full max-w-5xl"
     >
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-4 rounded-sm border-2 border-foreground bg-[#D8F7E4] p-5 shadow-brutal sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <p className="text-base font-bold tracking-tight text-black">
-            Você já tem uma resposta salva neste navegador.
+          <p className="font-serif text-lg font-bold text-foreground">
+            Você já tem uma resposta guardada aqui!
           </p>
-          <p className="text-sm text-black/65">
+          <p className="text-sm font-medium text-foreground/85">
             Abra novamente a carta do Papai Noel ou escreva uma nova quando quiser.
           </p>
         </div>
