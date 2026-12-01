@@ -5,26 +5,26 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-none border-2 text-sm font-medium tracking-tight ring-offset-background transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border-2 border-foreground text-sm font-extrabold tracking-tight ring-offset-background transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         default:
-          'border-[#FE3F00] bg-[#FE3F00] text-[#F8F2EA] hover:border-black hover:bg-black hover:text-[#F8F2EA]',
+          'bg-primary text-primary-foreground shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#141210] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none',
         destructive:
-          'border-transparent bg-transparent text-black/65 hover:border-black hover:bg-black hover:text-[#F8F2EA]',
+          'bg-[#FFFCF5] text-[#C62219] shadow-brutal-sm hover:bg-[#E02E24] hover:text-[#FFFCF5] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
         outline:
-          'border-black bg-transparent text-black hover:bg-black hover:text-[#F8F2EA]',
+          'bg-[#FFFCF5] text-foreground shadow-brutal-sm hover:bg-[#FFD23F] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
         secondary:
-          'border-black bg-black text-[#F8F2EA] hover:border-[#FE3F00] hover:bg-[#FE3F00] hover:text-[#F8F2EA]',
+          'bg-secondary text-secondary-foreground shadow-brutal-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
         ghost:
-          'border-transparent bg-transparent text-black hover:bg-black/5',
-        link: 'border-transparent bg-transparent px-0 text-black underline decoration-1 underline-offset-4 hover:text-[#FE3F00]',
+          'border-transparent bg-transparent text-foreground shadow-none hover:border-foreground hover:bg-[#FFD23F] hover:shadow-brutal-sm',
+        link: 'border-transparent bg-transparent px-0 text-foreground underline decoration-2 underline-offset-4 shadow-none hover:text-primary',
       },
       size: {
-        default: 'h-12 px-6 py-3',
-        sm: 'h-10 px-4 py-2 text-sm',
-        lg: 'h-13 px-8 py-3.5 text-base',
+        default: 'h-11 px-5 py-2',
+        sm: 'h-9 px-4 text-sm',
+        lg: 'h-13 px-7 py-3 text-base',
         icon: 'h-10 w-10',
       },
     },

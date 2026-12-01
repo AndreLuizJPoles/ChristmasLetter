@@ -4,47 +4,68 @@
 
 @layer base {
   :root {
-    --background: 34 47% 95%;
-    --foreground: 0 0% 0%;
+    --background: 41 85% 95%;
+    --foreground: 30 11% 7%;
 
-    --card: 20 60% 99%;
-    --card-foreground: 0 0% 0%;
+    --card: 44 100% 98%;
+    --card-foreground: 30 11% 7%;
 
-    --popover: 20 60% 99%;
-    --popover-foreground: 0 0% 0%;
+    --popover: 44 100% 98%;
+    --popover-foreground: 30 11% 7%;
 
-    --primary: 15 100% 50%;
-    --primary-foreground: 34 47% 95%;
+    --primary: 3 80% 51%;
+    --primary-foreground: 44 100% 98%;
 
-    --secondary: 34 32% 89%;
-    --secondary-foreground: 0 0% 0%;
+    --secondary: 46 100% 62%;
+    --secondary-foreground: 30 11% 7%;
 
-    --muted: 34 26% 90%;
-    --muted-foreground: 0 0% 32%;
+    --muted: 40 42% 89%;
+    --muted-foreground: 30 10% 30%;
 
-    --accent: 0 0% 0%;
-    --accent-foreground: 34 47% 95%;
+    --accent: 144 63% 47%;
+    --accent-foreground: 30 11% 7%;
 
-    --destructive: 4 76% 45%;
-    --destructive-foreground: 34 47% 95%;
+    --destructive: 3 78% 45%;
+    --destructive-foreground: 44 100% 98%;
 
-    --border: 0 0% 0%;
-    --input: 0 0% 0%;
-    --ring: 15 100% 50%;
+    --border: 30 11% 7%;
+    --input: 30 11% 7%;
+    --ring: 30 11% 7%;
 
-    --radius: 0px;
+    --radius: 4px;
   }
 
   * {
-    @apply border-border/20;
+    @apply border-border;
   }
 
   html {
-    font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system,
-      BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
   }
 
   body {
     @apply min-h-screen bg-background text-foreground antialiased;
+    background-image: radial-gradient(
+      rgba(20, 18, 16, 0.12) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 24px 24px;
+  }
+}
+
+@layer utilities {
+  .festive-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #e02e24 0px,
+      #e02e24 14px,
+      #fffcf5 14px,
+      #fffcf5 24px,
+      #2ec46b 24px,
+      #2ec46b 38px,
+      #fffcf5 38px,
+      #fffcf5 48px
+    );
   }
 }

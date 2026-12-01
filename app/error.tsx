@@ -11,11 +11,11 @@ export default function ErrorPage({ reset }: ErrorPageProps) {
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-1 items-center justify-center py-12">
-      <div className="w-full border border-black bg-[#FEFCFB] p-8 text-center">
-        <h1 className="text-2xl font-black tracking-tight text-black">
-          Algo saiu do esperado.
+      <div className="w-full rounded-sm border-[3px] border-foreground bg-[#FFFCF5] p-8 text-center shadow-brutal-lg">
+        <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground">
+          Algo saiu do esperado
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-black/70">
+        <p className="mt-3 text-sm font-medium leading-relaxed text-muted-foreground">
           Não foi possível carregar esta página agora. Você pode tentar
           novamente ou voltar para o início.
         </p>

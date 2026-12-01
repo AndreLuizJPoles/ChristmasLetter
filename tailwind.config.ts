@@ -49,6 +49,11 @@ const config: Config = {
         md: 'var(--radius)',
         sm: 'var(--radius)',
       },
+      boxShadow: {
+        'brutal-sm': '3px 3px 0px #141210',
+        brutal: '5px 5px 0px #141210',
+        'brutal-lg': '8px 8px 0px #141210',
+      },
     },
   },
   plugins: [],

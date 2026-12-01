@@ -7,18 +7,18 @@ export default function GlobalErrorPage({ reset }: GlobalErrorPageProps) {
 
   return (
     <html lang="pt-BR">
-      <body className="flex min-h-screen items-center justify-center bg-[#F8F2EA] p-6 font-sans text-black">
-        <div className="w-full max-w-md border border-black bg-[#FEFCFB] p-8 text-center">
-          <h1 className="text-2xl font-black tracking-tight">
-            Ocorreu um erro inesperado.
+      <body className="flex min-h-screen items-center justify-center bg-[#FDF6E7] p-6 font-sans text-[#141210]">
+        <div className="w-full max-w-md rounded-sm border-[3px] border-[#141210] bg-[#FFFCF5] p-8 text-center shadow-[8px_8px_0px_#141210]">
+          <h1 className="font-serif text-2xl font-bold tracking-tight">
+            Ocorreu um erro inesperado
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-black/70">
+          <p className="mt-3 text-sm font-medium leading-relaxed text-[#141210]/75">
             Recarregue a página para continuar escrevendo sua carta de Natal.
           </p>
           <button
             type="button"
             onClick={handleReset}
-            className="mt-6 inline-flex h-12 items-center justify-center border-2 border-[#FE3F00] bg-[#FE3F00] px-6 text-sm font-medium text-[#F8F2EA] transition-colors hover:border-black hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-sm border-2 border-[#141210] bg-[#E02E24] px-6 text-sm font-extrabold text-[#FFFCF5] shadow-[5px_5px_0px_#141210] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141210] focus-visible:ring-offset-2"
           >
             Tentar novamente
           </button>
